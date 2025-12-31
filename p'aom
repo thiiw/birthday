@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🤍</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;}
+body{margin:0;font-family:'Mali',cursive;background:linear-gradient(180deg,#fff1f7,#eef6ff);min-height:100vh;overflow:hidden;position:relative;}
+.page{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;opacity:0;transform:translateY(40px);transition:1s ease;pointer-events:none;}
+.page.active{opacity:1;transform:none;pointer-events:auto;}
+.wiggle{animation:wiggle 3.5s ease-in-out infinite;}
+@keyframes wiggle{0%{transform:rotate(0)}25%{transform:rotate(.4deg)}50%{transform:rotate(-.4deg)}75%{transform:rotate(.2deg)}100%{transform:rotate(0)}}
+h1,h2{color:#ff8fb8;}
+p{color:#555;}
+.nextBtn{margin-top:20px;padding:12px 30px;border:none;border-radius:30px;background:#ffd6ea;font-family:inherit;cursor:pointer;}
+
+/* PASSWORD */
+#lock{display:flex;flex-direction:column;justify-content:center;align-items:center;}
+.passcode{display:flex;gap:12px;margin:16px 0;}
+.passcode input{width:56px;height:64px;border-radius:24px;font-size:28px;text-align:center;font-family:inherit;background:linear-gradient(145deg,#fff0f6,#ffe0f4);border:1px solid #ffb6d5;box-shadow:0 8px 18px rgba(255,182,213,0.35),inset 0 2px 6px rgba(255,255,255,0.95);color:#ff6fa8;transition:0.25s ease;}
+.passcode input:focus{transform:translateY(-2px);box-shadow:0 12px 20px rgba(255,182,213,0.45),inset 0 2px 6px rgba(255,255,255,0.95);}
+
+/* MUSIC */
+.musicCard{position:relative;width:250px;height:250px;perspective:800px;margin-bottom:20px;}
+.cover{width:150px;height:150px;border-radius:16px;position:absolute;left:0;top:50px;z-index:2;}
+.record{width:170px;height:170px;position:absolute;right:-20px;top:40px;transform-origin:center center;animation:spin 4s linear infinite;}
+.record.pause{animation-play-state:paused;}
+@keyframes spin{0%{transform:rotateZ(0deg);}100%{transform:rotateZ(360deg);}}
+.needle{width:6px;height:120px;background:#caa;position:absolute;left:50%;top:-20px;transform-origin:top left;transform:rotate(-30deg);border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,0.5);transition: transform 0.3s ease;}
+.record.playing ~ .needle{transform:rotate(0deg);}
+.songBtn{margin:6px;padding:10px 20px;border:none;border-radius:20px;background:#ffd6ea;font-family:inherit;cursor:pointer;}
+.bigImg{width:100%;max-width:280px;border-radius:20px;margin:14px 0;}
+input,textarea,select{width:100%;max-width:300px;padding:12px;border:none;border-radius:16px;margin-bottom:10px;font-family:inherit;}
+
+/* DM */
+.dmMessage{padding:12px 16px;border-radius:20px;max-width:70%;font-size:14px;}
+
+/* BUBBLE MESSAGE IN PAGE4 */
+#bubbleArea{position:relative;width:100%;max-width:360px;height:50vh;background:rgba(255,255,255,.6);border-radius:28px;margin-top:20px;overflow:hidden;}
+.bubble{position:absolute;padding:14px 18px;border-radius:22px;max-width:220px;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.15);animation:floatSoft 10s ease-in-out infinite alternate,wiggle 4s ease-in-out infinite;}
+@keyframes floatSoft{0%{transform:translate(0,0)}50%{transform:translate(10px,-8px)}100%{transform:translate(-10px,6px)}}
+
+/* BACKGROUND FLOATING BUBBLES / SNOW */
+.bgBubble{position:absolute;border-radius:50%;background:rgba(255,255,255,0.6);pointer-events:none;animation-name:floatSnow;animation-timing-function:linear;animation-iteration-count:infinite;}
+@keyframes floatSnow{0%{transform:translateY(-20px) translateX(0);}100%{transform:translateY(100vh) translateX(30px);}}
+</style>
+</head>
+<body>
+
+<div id="bgBubbles"></div>
+
+<!-- PASSWORD -->
+<div id="lock" class="page active">
+  <h2 class="wiggle">🎀 password คืออะไยหยอ 🎀</h2>
+  <div class="passcode">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+    <input maxlength="1">
+  </div>
+  <p>hint วันเกิดพี่ออม</p>
+</div>
+
+<!-- MUSIC -->
+<div id="page1" class="page">
+  <h2 class="wiggle">🎵 เลือก bgm เพื่อเปลี่ยนหน้าปกเพลง</h2>
+  <div class="musicCard">
+    <img id="cover" class="cover" src="S__25632803.jpg" alt="Cover">
+    <img id="record" class="record pause" src="S__25632808-removebg-preview.png" alt="Vinyl">
+    <div class="needle"></div>
+  </div>
+  <div>
+    <button class="songBtn" onclick="playSong('i like you the most japanese ver.mp3','S__25632773_0.jpg')">▶ i like you the most</button>
+    <button class="songBtn" onclick="playSong('if u love me.mp3','S__25632774_0.jpg')">▶ if u love me</button>
+    <button class="songBtn" onclick="playSong('จีบ remastered 2025.mp3','ss.jpg')">▶ จีบ</button>
+    <button class="songBtn" onclick="pauseSong()">⏸ Pause</button>
+  </div>
+  <button class="nextBtn" onclick="nextPage()">จิ้มเรยอ้วร 🤍</button>
+</div>
+
+<!-- HAPPY -->
+<div id="page2" class="page">
+  <h1 class="wiggle">Sushar DAY🎂</h1>
+  <img src="พี่ออม 1.jpg" class="bigImg">
+  <p>Happy Birthday พี่ออมน้า</p>
+  <p>มีความสุขในทุก ๆ วัน you're the best 🤍</p>
+  <button class="nextBtn" onclick="nextPage()">ยังมีอีกนะ! ✨</button>
+</div>
+
+<!-- QUESTION -->
+<div id="page3" class="page">
+  <h2 class="wiggle">❓ ชื่ออะไรล่ะคนนี้</h2>
+  <input id="answer" placeholder="call your name ka...">
+  <button class="nextBtn" onclick="showAnswer()">ตอบ</button>
+</div>
+
+<div id="page3b" class="page">
+  <h2 id="answerTitle"></h2>
+  <p>
+    อ๋อ คนนี้นี่เอง  
+    มาแฮปพี่สาว 38 ขวบล่ะสิ  
+    เอ๊ะ หรือออนนี่คือพี่สาวอายุ 38 ขวบกันนะ... 🤍
+  </p>
+  <img src="S__25632809.jpg" class="bigImg">
+  <button class="nextBtn" onclick="nextPage()">จิ้ม meow 🫧</button>
+</div>
+
+<!-- DM PAGE (ฝั่งขวา) -->
+<div id="page3dm" class="page">
+  <h2 class="wiggle">💌 Bello p'aom</h2>
+  <div id="dmArea" style="width:100%;max-width:360px;height:300px;background:rgba(255,255,255,.6);border-radius:28px;margin:10px 0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;">
+    <div class="dmMessage" style="align-self:flex-end;background:#e7f6ff;">สุขสันต์วันเกิดนะคะ 🎂💖</div>
+    <div class="dmMessage" style="align-self:flex-end;background:#f0e7ff;">38 ขวบแล้วล่ะ 🤍</div>
+    <div class="dmMessage" style="align-self:flex-end;background:#fff1dc;">How lucky i am 😘</div>
+    <div class="dmMessage" style="align-self:flex-end;background:#ffe3f1;">to have found you 🎉</div>
+  </div>
+  <button class="nextBtn" onclick="nextPage()">next floder 🫧</button>
+</div>
+
+<!-- BUBBLE -->
+<div id="page4" class="page">
+  <h2 class="wiggle">🫧 มีอะไรจะบอกพี่ออมมั้ยคะ</h2>
+  <input id="nameInput" placeholder="ชื่อ (ไม่ใส่ก็ได้)">
+  <textarea id="msgInput" placeholder="เขียนเหมือนการ์ดวันเกิดเลยนะ"></textarea>
+
+  <select id="colorSelect">
+    <option value="#ffe3f1">ชมพูพาสเทล</option>
+    <option value="#fff1dc">ครีม</option>
+    <option value="#e7f6ff">ฟ้าอ่อน</option>
+    <option value="#f0e7ff">ม่วงอ่อน</option>
+  </select>
+  <button class="nextBtn" onclick="sendBubble()">ส่งข้อความ 💗</button>
+  <div id="bubbleArea"></div>
+  </div>
+
+<audio id="bgm" loop></audio>
+<audio id="typeSound" src="type.mp3"></audio>
+<audio id="flipSound" src="flip.mp3"></audio>
+
+<script>
+/* PASSWORD */
+const correct="0901";
+const inputs=document.querySelectorAll(".passcode input");
+inputs[0].focus();
+inputs.forEach((i,idx)=>{
+ i.oninput=()=>{
+  if(i.value && idx<3) inputs[idx+1].focus();
+  if([...inputs].map(x=>x.value).join("")===correct){
+    lock.classList.remove("active");
+    page1.classList.add("active");
+    current="1";
+    document.getElementById("flipSound").play();
+  }
+ }
+});
+
+/* PAGE */
+let current="1";
+function nextPage(){
+ document.getElementById("page"+current).classList.remove("active");
+ if(current === "3b") current = "3dm";
+ else if(current === "3dm") current = "4";
+ else current = (parseInt(current)+1).toString();
+ document.getElementById("page"+current).classList.add("active");
+ if(current==="4") renderBubbles();
+ document.getElementById("flipSound").play();
+}
+
+/* MUSIC */
+const bgm=document.getElementById("bgm");
+const cover=document.getElementById("cover");
+const record=document.getElementById("record");
+const needle=document.querySelector(".needle");
+
+function playSong(song,img){
+  cover.src=img;
+  bgm.src=song;
+  bgm.play().catch(()=>{});
+  record.classList.remove("pause");
+  record.classList.add("playing");
+  needle.style.transform = "rotate(0deg)";
+}
+
+function pauseSong(){
+  bgm.pause();
+  record.classList.add("pause");
+  record.classList.remove("playing");
+  needle.style.transform = "rotate(-30deg)";
+}
+
+/* QUESTION */
+function showAnswer(){
+ if(!answer.value.trim())return;
+ page3.classList.remove("active");
+ current="3b";
+ page3b.classList.add("active");
+ answerTitle.innerText="อ๋อ "+answer.value+" นี่เอง 🤍";
+ document.getElementById("flipSound").play();
+}
+
+/* BUBBLE */
+let slots=[
+ {x:10,y:20},{x:50,y:18},{x:75,y:26},
+ {x:20,y:48},{x:55,y:46},{x:78,y:54}
+];
+function sendBubble(){
+ const text=msgInput.value.trim();
+ if(!text)return;
+ document.getElementById("typeSound").play();
+ const data=JSON.parse(localStorage.getItem("bubbles")||"[]");
+ data.push({
+  id:Date.now(),
+  name:nameInput.value,
+  text:text,
+  font:fontSelect.value,
+  color:colorSelect.value
+ });
+ localStorage.setItem("bubbles",JSON.stringify(data));
+ msgInput.value="";
+ nameInput.value="";
+ renderBubbles();
+}
+function renderBubbles(){
+ const data=JSON.parse(localStorage.getItem("bubbles")||"[]");
+ bubbleArea.innerHTML="";
+ data.forEach((b,i)=>{
+   const d=document.createElement("div");
+   d.className="bubble";
+   d.style.left=slots[i%slots.length].x+"%";
+   d.style.top=slots[i%slots.length].y+"%";
+   d.style.background=b.color;
+   d.style.fontFamily=b.font;
+   d.innerHTML=`${b.name?`<small>from ${b.name}</small><br>`:""}${b.text}`;
+   bubbleArea.appendChild(d);
+ });
+}
+
+/* BACKGROUND FLOATING BUBBLES / SNOW */
+for(let i=0;i<50;i++){
+ const b=document.createElement("div");
+ b.className="bgBubble";
+ b.style.left=Math.random()*100+"%";
+ const size=5+Math.random()*15;
+ b.style.width=b.style.height=size+"px";
+ const colors=['rgba(255,255,255,0.5)','rgba(255,240,250,0.5)','rgba(230,246,255,0.5)'];
+ b.style.background=colors[Math.floor(Math.random()*colors.length)];
+ b.style.animationDuration=(5+Math.random()*10)+"s";
+ b.style.animationDelay=(Math.random()*5)+"s";
+ document.body.appendChild(b);
+}
+
+/* AUTO RENDER WHEN OPEN PAGE4 */
+if(document.getElementById("page4").classList.contains("active")){
+ renderBubbles();
+}
+</script>
+</body>
+</html>
